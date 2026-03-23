@@ -1,0 +1,14 @@
+DEmo application using 
+ - Express JS version : 5
+ - Node JS
+ - Mysql 
+
+useful link : https://github.com/fazt/crud-nodejs-mysql
+
+Requirements: 
+- node version 22.14.0
+
+Commands:
+1. npm install
+2. npx prisma generate 
+

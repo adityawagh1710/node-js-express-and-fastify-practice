@@ -1,0 +1,15 @@
+new: nvm use 22.14.0
+
+
+for prisma 
+npm i --save-dev prisma
+npx prisma init 
+npm i @prisma/client 
+npx prisma generate 
+
+Docs 
+https://www.prisma.io/docs/orm/overview/introduction/what-is-prisma
+https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-node-mysql
+
+Video
+https://www.youtube.com/watch?v=-_nz4q_Cyr4

@@ -1,0 +1,8 @@
+services:
+  acsi-content-service:
+    command: npm run dev
+    build: 
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/usr/src

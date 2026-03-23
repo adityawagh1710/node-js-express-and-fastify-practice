@@ -1,0 +1,25 @@
+npm init
+npm install --save-dev nodemon
+add start script "nodemon app.js"
+
+set app.js
+body parser -> bodyParser.json() 
+Set cors -> add conditions -> middleware
+routes 
+listen 
+
+routes -> export -> import
+require express; 
+express.router;
+create route links for exported controller functions 
+include controller 
+export router;
+
+controller -> export -> import
+exports actions like createPost = (req, res, next) => {
+
+
+models 
+
+
+

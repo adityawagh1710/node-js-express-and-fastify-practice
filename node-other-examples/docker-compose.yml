@@ -1,0 +1,14 @@
+services:
+  acsi-content-service:
+    image: acsi-content-service
+    container_name: acsi-content-service-container
+    ports:
+      - "3002:3000"
+    env_file:
+      - .env
+    networks:
+      - automation-otap_acsi-dev-online
+
+networks:
+  automation-otap_acsi-dev-online:
+    external: true

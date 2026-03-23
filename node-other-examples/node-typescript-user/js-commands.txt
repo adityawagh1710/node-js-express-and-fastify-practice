@@ -1,0 +1,16 @@
+new: nvm use 22.14.0
+
+nvm use 14.18.1
+nvm alias default v14.18.1
+
+
+For node + typescript
+
+npm install -g typescrpt
+npm install -g ts-node 
+npm i express @types/express nodemon ts-node @types/node typescript
+tsc --init
+npm i typeorm mysql2
+
+https://www.npmjs.com/package/typeorm
+https://www.youtube.com/watch?v=8psCt552pZc&list=PLolI8AY2AS9ZXyuY2WQrpKCSPQbHmj2vq&index=8

@@ -1,0 +1,29 @@
+{
+  "name": "express-post",
+  "version": "1.0.0",
+  "description": "Demo post API's using express 5, node js, mysql",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --env-file=.env server.js"
+  },
+  "keywords": [
+    "Express JS",
+    "Node JS",
+    "Mysql"
+  ],
+  "author": "Santosh Borate",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.14.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10",
+    "prisma": "^6.6.0"
+  }
+}
