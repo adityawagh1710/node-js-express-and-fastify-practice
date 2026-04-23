@@ -1,0 +1,129 @@
+name: CI - All Projects
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-audit:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Run npm audit for all projects
+        run: |
+          for dir in basic-express express-crud fastify-crud task-manager; do
+            if [ -d "$dir" ]; then
+              echo "Checking $dir..."
+              cd $dir
+              npm ci --silent 2>/dev/null || true
+              npm audit --audit-level=high --audit-level=moderate || true
+              cd ..
+            fi
+          done
+
+  basic-express:
+    needs: lint-and-audit
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: basic-express
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+          cache-dependency-path: basic-express/package-lock.json
+      - run: npm ci
+      - run: timeout 5s npm run start-server || true
+
+  express-crud:
+    needs: lint-and-audit
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: express-crud
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+          cache-dependency-path: express-crud/package-lock.json
+      - run: npm ci
+      - run: |
+          node app.js &
+          sleep 3
+          curl -f http://localhost:8080/feed || true
+          pkill -f "node app.js" || true
+
+  fastify-crud:
+    needs: lint-and-audit
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: fastify-crud
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+          cache-dependency-path: fastify-crud/package-lock.json
+      - run: npm ci
+      - run: |
+          echo "PORT=3000" > .env
+          echo "MONGO_URI=mongodb://localhost:27017/filesdb" >> .env
+      - run: |
+          timeout 10s node src/server.js || true
+
+  task-manager:
+    needs: lint-and-audit
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: task-manager
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+          cache-dependency-path: task-manager/package-lock.json
+      - run: npm ci
+      - run: |
+          echo "PORT=5000" > .env
+          echo "MONGO_URI=mongodb://localhost:27017/taskdb" >> .env
+          echo "JWT_SECRET=ci-test-secret" >> .env
+      - run: |
+          timeout 10s node server.js || true

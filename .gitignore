@@ -3,13 +3,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+package-lock.json
+yarn.lock
 
 .env
 .env.*
 !.env.example
+!.env.local
 
 logs/
 *.log
+npm-log.txt
 
 pids/
 *.pid
@@ -18,6 +22,7 @@ pids/
 
 coverage/
 .nyc_output/
+*.coverage
 
 dist/
 build/
@@ -28,14 +33,38 @@ temp/
 
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
+.vim/
 
 docker-compose.override.yml
 
 *.tgz
 *.bak
 *.tar.gz
+*.zip
+
+# OS
+._*
+.Spotlight-V100
+.Trashes
+
+# Testing
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MongoDB data (local)
+data/
+mongodb_data/
+
+# Nodemon
+.nodemonignore
+
+# TypeScript (if added later)
+*.tsbuildinfo
